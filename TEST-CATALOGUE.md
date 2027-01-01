@@ -2,11 +2,80 @@
 
 Spec: [issue #1](https://github.com/r0w4n/issue-implementer/issues/1), including the adopted Astra amendments and the owner's [model ladder](https://github.com/r0w4n/issue-implementer/issues/1#issuecomment-8274580282) and [controller/pool](https://github.com/r0w4n/issue-implementer/issues/1#issuecomment-8274850132) amendments. Central source: [`3fa1a2d7bafc4257df84bf31208ef0262d4ad3e1`](https://github.com/r0w4n/central-ai-workflow/tree/3fa1a2d7bafc4257df84bf31208ef0262d4ad3e1). Source numbers after a file link are lines at that revision.
 
-**Must-pass** means the invariant should be asserted for standalone delivery, with the responsible component named where it is outside the executor. Rows citing a different component or static wiring are analogues, not proof that the standalone behavior exists. **Obsolete** means the Central expectation should not become a standalone executor test; it may remain valid in Central or another component. A row groups related assertions into one scenario family. Scope was selected from Central's 83 Python and 41 shell suite files using the test inventory and source assertions; this is a behavior catalogue, not a count of individual test functions. No tests or hosted drills were run.
+The dispositions in the source tables are the original Central inventory labels. The **Standalone classification** below supersedes them: a Central behavior can be retired, while its underlying invariant survives as a partner obligation or a negative test. Scope was selected from Central's 83 Python and 41 shell suite files using test inventory and source assertions. A row represents a scenario family, not one test function. No standalone tests or hosted drills were run for this catalogue.
 
-**Counts:** 82 mined scenario families across 61 Central test files: **69 must-pass**, including **15** that identify details missing from the spec, and **13 obsolete** for this executor. The **12 coverage gaps** at the end are additional must-pass obligations with no matching Central test found; they are outside the 82 mined families.
+**Inventory:** 82 mined families across 61 pinned Central test files: 69 originally marked must-pass and 13 originally marked obsolete. Sixteen rows flagged specification decisions (15 `gap:` cells plus T11 `Gap:`); issue #1 now resolves those decisions. G01–G12 describe required standalone evidence missing from the pinned Central sources. They refine existing behavior and do not imply twelve extra features.
 
 The latest amendments govern three important differences: the executor runs one attempt on one assigned model; the controller owns escalation and aggregate state. Review starts after ready promotion and the executor resolves **no** threads. The trusted publisher uses a dedicated executor App with no bypass.
+
+## Standalone classification
+
+`Direct` is an assertion about the cited Central behavior, not a standalone result. `Analogue` means a different contract or component supplies only partial evidence. `Wiring` means static configuration or source inspection, even if the row also cites behavioral tests. `Recorded` denotes historical drill records alongside fixture tests. `Missing` means no matching Central evidence for the whole obligation. No row is certified by the standalone executor yet.
+
+`Canary` applies to the fixed-candidate hosted proof where specified. `v1` is release-blocking before general rollout. `Partner` is verified at the named integration boundary. `Conditional` applies only if that path is used. `Negative` requires explicit refusal or no side effect. `Retired` preserves provenance without making the old behavior a requirement.
+
+| IDs | Responsible component | Central evidence | Release applicability and narrowing |
+| --- | --- | --- | --- |
+| A01–A02 | Controller + executor | Analogue | Canary + v1 negative: immutable authority, distinguish unauthorised wake from unreadable authority. |
+| A03–A04 | Controller + executor | Analogue | v1; also fixture grant identity in canary. Freeze requirements; reject inconsistent effective scope. |
+| A05–A07 | Controller + publisher | Analogue | Canary: duplicate/recovery and hold; v1: fences and replacement across generations. No Central release-marker contract. |
+| A08 | Caller + controller | Wiring | Conditional on caller technology. |
+| A09 | Executor + publisher | Analogue | v1 negative: untrusted text confers no authority. |
+| T01 | Executor + publisher | Analogue | Canary: pinned base; v1: isolation from mutable checkout. |
+| T02 | Publisher + installer | Direct | Canary + v1: trusted code and exact revision. |
+| T03–T04 | Installer + gateway + publisher | Wiring/analogue | Canary: verify no provider credentials in fixture publisher and no privileged candidate code; v1: prove all runtime domains. |
+| T05–T06 | Publisher | Direct | Canary + v1 negative: no unsafe execution or protected change. |
+| T07 | Publisher + owner | Analogue | v1 negative: refuse protected candidates. Protected proposal machinery retired. |
+| T08–T09 | Publisher | Direct/analogue | v1 negative; any canary candidate must already satisfy the narrow text/path/identity contract. |
+| T10 | Publisher | Direct | Canary + v1; never claim empty initial work as delivered. |
+| T11 | Publisher | Direct | v1 negative: reject unsupported binary/encoding; require lossless accepted text, not binary transport. |
+| T12 | Executor + publisher + gateway | Direct | Canary + v1 diagnostics; no inference in the fixed fixture. |
+| P01–P03 | Publisher | Direct/analogue | Canary + v1. Reconcile exact identity including closed history; do not copy early empty drafts or treat the mock response as proof of provenance. |
+| P04–P05 | Publisher | Direct | Canary: recover an uncertain effect; v1: bound lag and repair reporting without replay. |
+| P06 | Publisher + completion authority | Analogue | Canary + v1 partner; independent current-head approval, link-only by default, exclude foreign keywords. |
+| P07–P09 | Publisher + controller | Analogue | Canary + v1: correct draft/ready transition, exact evidence and hold. Do not inherit Central's post-review promotion predicate. |
+| P10–P11 | Publisher + controller | Direct/analogue | v1 bounded maintenance; zero inference even for conflict. |
+| P12 | Controller + publisher | Analogue | Canary + v1 negative: no stack or foreign base. |
+| B01 | Executor + gateway | Direct/wiring | v1 bounded agent loop. |
+| B02–B05 | Controller + executor + gateway | Direct/analogue | v1; check evidence belongs to executor/consumer, aggregate accounting to controller/gateway. |
+| B06–B07 | Gateway + executor | Analogue | v1 substrate gate; use the chosen protocol, not Central routing or reviewer stream format as API. |
+| B08 | Controller + executor | Analogue | v1 bounded stall persisted across attempts. |
+| F01–F04 | Controller + publisher | Analogue | Canary: recover confirmed candidate/remote result; v1: preserve exact identity with immutable records. Arbitrary dirty edits and auxiliary refs retired. |
+| F05–F06 | Controller + publisher | Analogue | Canary + v1 cancellation, duplication and uncertain writes. No scheduler inside the executor. |
+| F07–F09 | Executor + publisher + controller | Direct/analogue | Canary + v1 legibility, ordered reports and bounded retries. Distinguish GitHub throttling from provider rotation. |
+| R01–R04 | Reviewer + controller + executor | Analogue | v1 partner; one active attempt per action, with explicit authorised replacement after failure. Preserve findings and safe framing. |
+| R05–R07 | Publisher + controller | Direct/analogue | v1 same ready PR, trusted rejection evidence and frozen scope. |
+| R08–R11 | Consumer CI + controller | Analogue | v1 partner; classify failures and deduplicate. R10 never waits for a post-ready check before ready. |
+| R12–R14 | Consumer CI + publisher | Direct/analogue | Partner; R12 conditional on external reuse. Canary requires real CI steps, not an empty-draft optimization. R14 does not require a QA manifest interpreter. |
+| C01 | Installer + publisher + reviewer + consumer CI | Recorded/analogue | Canary release evidence; observe actual ready, merge, downstream run and closure. Any manual policy release is reported. |
+| C02 | Controller + publisher + reviewer | Recorded/analogue | Canary cancellation recovery; v1 genuine blocking revision. |
+| C03 | Controller + installer | Analogue | Canary foreign wake; v1 hosted fork/public refusal. |
+| C04 | Release owner | Direct/analogue | Canary + v1 evidence attribution. |
+| C05 | Release owner + controller | Analogue | v1 paired real-model evidence for surviving configurations. |
+| O01 | Controller | Direct | Retired label/title scheduling; v1 still checks live authorization. |
+| O02 | Controller | Direct | Retired watchdog admission; retain bounded interrupted-attempt reconciliation. |
+| O03 | Controller | Analogue | Retire exhausted autonomous retries; permit explicit same-generation resume only within original allowance. Source proves resume, not budget replenishment. |
+| O04 | Controller + executor | Direct/wiring | Retire defaults and implicit model choice; v1 negative for executor overrides, required controller rotation. |
+| O05 | Reviewer + controller | Direct | Retire fixed Central cap; retain partner reviewer idempotency and v1 controller rung/total bounds. |
+| O06 | Publisher + reviewer | Analogue | Canary ready before review; v1 negative for draft review and redrafting for revisions. |
+| O07 | Executor + reviewer | Direct/analogue | v1 negative for executor thread writes; reviewer resolution remains partner-owned. |
+| O08–O09 | Controller + publisher | Direct/analogue | v1 negative for inferred conflict fixes and stacks; retain bounded native branch maintenance. |
+| O10 | Publisher + reviewer + GitHub | Direct/analogue | Canary + v1 negative for executor merging, arming and direct closure; positive native lifecycle is partner-owned. |
+| O11 | Installer + publisher | Wiring | Canary + v1 negative for shared/fallback credentials or App bypass. |
+| O12 | Controller | Direct | Retire human-command parsing; retain authenticated holds and release. |
+| O13 | Installer + executor | Direct/analogue | Retire integrations; retain v1 sandbox isolation for any setup or context. |
+| G01 | Controller + executor | Missing | Canary grant/fixture IDs; v1 live planner validation and authority races. |
+| G02 | Controller + publisher | Missing | Canary lost create acknowledgement and cancellation; v1 full write/fence fault matrix, including closed/reopened PRs. |
+| G03 | Gateway + controller | Missing | v1, before real implementation inference. |
+| G04 | Installer + sandbox + publisher | Missing | Canary safe fixture and dedicated App; v1 runtime three-domain proof. |
+| G05–G07 | Gateway + executor + publisher | Missing | v1 bounds, protected/unsafe candidate rejection and untrusted input effects. |
+| G08 | Completion authority + publisher | Missing | Canary current-head attestation and observed closure; v1 negative for stale, partial, foreign and parent closure. |
+| G09 | Reviewer + controller + executor | Missing | Canary ready before peer; v1 corrections, charge-on-inference and thread immutability. |
+| G10 | Controller | Missing | v1 pool/ladder proof, including canonical identity, replacement and restart. |
+| G11 | Substrate owner | Missing | v1 feasibility before real inference and paired trials. |
+| G12 | Release owner + installer | Missing | Separate isolated canary and migration trials; any reusable caller resolution is conditional. |
+
+Other acceptance cases from #1: withdrawal after arming or during an in-flight write (controller/consumer/publisher), racing CI and review wakes (controller), drift of policy or model identity (controller/reviewer), suppressed events (installer), green checks with no executed tests (consumer), and stale closing keywords after head movement (publisher). These cases require standalone evidence.
 
 ## Input and authority
 
@@ -36,7 +105,7 @@ The latest amendments govern three important differences: the executor runs one 
 | T08 | Unsafe file type or repository metadata | Reject unsafe candidate-added links, submodules and repository-metadata paths before replay; a pre-existing symlink alone does not block an unrelated checkpoint. | [validate] 272–380; [checkpoint-resume] 268–290 | Trust boundaries; **gap:** unsafe path/type handling | Must-pass |
 | T09 | Corrupt artifact or wrong binding | Incomplete metadata, wrong issue/branch/base, integrity failure or an unappliable change prevents publication and all pushes. Use the candidate format chosen by the substrate. | [validate] 381–437; [publish-safety] 107–126, 260–287 | Trust boundaries; **gap:** candidate provenance and integrity | Must-pass |
 | T10 | Dirty, empty or divergent initial candidate | Never claim unexported changes as delivered or publish an empty initial implementation as complete. Preserve approved base and logical commit order; native updates are a separate transition. | [export] 79–152; [impl-lifecycle] 320–339 | Output contract | Must-pass |
-| T11 | Binary change through the publication boundary | If binary changes are allowed, the accepted candidate produces identical bytes after trusted replay. A text-only representation must not silently lose them. | [export] 153–174 | **Gap:** supported change types and fidelity | Must-pass |
+| T11 | Binary change through the publication boundary | Central tests binary round-trip. Standalone v1 rejects unsupported formats and requires identical accepted text bytes after replay. | [export] 153–174 | **Gap:** supported change types and fidelity | Must-pass |
 | T12 | Credentials in diagnostics or redaction failure | Redact literal dummy credential values even when they resemble patterns; missing keys must not corrupt output. Do not emit unsafe diagnostics if redaction or verification fails. This is log safety, not a diff secret scan. | [redact] 29–end; [provider] 92–104 | Trust boundaries; Failure; **gap:** diagnostic redaction | Must-pass |
 
 ## Branch, PR and ready promotion
@@ -73,7 +142,7 @@ The latest amendments govern three important differences: the executor runs one 
 
 | ID | Scenario | Invariant | Central source test | Spec section or gap | Disposition |
 | --- | --- | --- | --- | --- | --- |
-| F01 | Cancel after edits, before successful completion | Keep tracked and new work as a validated checkpoint when recoverable; wrong branch or unsafe checkpoint cannot resume. Incomplete work cannot advance the reviewable head. | [checkpoint] 1–50; [checkpoint-resume] 263–290; [revision-publish] 81–123 | Failure; Testing §1–2 | Must-pass |
+| F01 | Cancel after edits, before successful completion | Retain confirmed candidates and identify when no durable candidate exists. Wrong branch or unsafe candidate cannot resume. Incomplete work cannot advance the reviewable head. | [checkpoint] 1–50; [checkpoint-resume] 263–290; [revision-publish] 81–123 | Failure; Testing §1–2 | Must-pass |
 | F02 | Resume same checkpoint through a rerun | Trusted exact-head checkpoint plus live authority allows resume within the original bound. Forged/mismatched records or exhausted allowance stop; accepted revision and implementation cannot write concurrently. | [impl-lifecycle] 209–257; [checkpoint-resume] 100–133, 166–197 | Failure; Astra fencing and budget | Must-pass |
 | F03 | Resume verifies the checkpoint without new edits | Successful verification keeps the same commit SHA and existing PR, without inventing a change or trusting a zero-count artifact carrying extra changes. | [publish-safety] 435–557 | Output; Failure; **gap:** verified no-delta recovery | Must-pass |
 | F04 | Competing checkpoint creation | Recovery cannot overwrite an already confirmed checkpoint, including a race after the read. Transfer the invariant to the chosen storage; auxiliary state is not a second delivery branch or PR. | [revision-publish] 81–151 | Astra exclusive execution; **gap:** checkpoint write fence | Must-pass |
@@ -88,7 +157,7 @@ The latest amendments govern three important differences: the executor runs one 
 | ID | Scenario | Invariant | Central source test | Spec section or gap | Disposition |
 | --- | --- | --- | --- | --- | --- |
 | R01 | Stale, edited or forged reviewer evidence | Reconcile a wake-up against trusted reviewer output bound to repo, PR, authorized scope and exact head. Changed head, edited input or provenance mismatch fails before remediation. | [review-chain] 246–304; [handoff] 175–222; [review-event] 777–810; [revision] 78–121 | Revision; Astra authoritative output | Must-pass |
-| R02 | Duplicate review wake-up or reservation | One actionable revision identity results in at most one remediation attempt; reread current state on delayed or repeated wake-ups. Central tests reservation/de-duplication at reviewer and draft handoffs. | [review-event] 116–162, 304–319, 786–791; [draft-ownership] 237–265 | Revision; Astra dedupe | Must-pass |
+| R02 | Duplicate review wake-up or reservation | One active attempt per revision identity, with explicitly authorised replacement after failure. Reread current state on delayed or repeated wake-ups. Central tests reservation/de-duplication at reviewer and draft handoffs. | [review-event] 116–162, 304–319, 786–791; [draft-ownership] 237–265 | Revision; Astra dedupe | Must-pass |
 | R03 | Only advisory findings or malformed action evidence | Do not start remediation on advisory-only text; blocking feedback is actionable only when authoritative and structured. Reviewer owns categorization. | [review-chain] 106–129, 246–304; [handoff] 223–end | Revision; Astra authoritative output | Must-pass |
 | R04 | Multiline trusted feedback | Preserve all substantive feedback end to end; encoding or control characters cannot split the surrounding decision protocol. Central uses human comments as a transport fixture. | [revision] 122–169; [feedback] 65–105 | Revision; **gap:** lossless handoff and safe framing | Must-pass |
 | R05 | Consecutive fixes and concurrent PR writer | Both accepted fixes extend the same PR history with no second PR; a changed remote head prevents stale publication. No ready-state force rewrite. | [revision-publish] 152–204 | Output; Revision | Must-pass |
@@ -118,7 +187,7 @@ The latest amendments govern three important differences: the executor runs one 
 | --- | --- | --- | --- | --- | --- |
 | O01 | Apply `ai-task`, move status, assign owner, or satisfy title dependency | Central admission rules choose eligibility; executor validates a supplied authorization. No label/status/dependency scheduler inside it. | [authorise] 77–121, 167–175; [impl-gate] 86–157, 208–241; [issue-contract] 204–275 | Purpose; Deferred; owner controller amendment | Obsolete |
 | O02 | Dispatch a new claim or recover via watchdog | Central's watchdog/scheduler can mint admissions and queue repository-wide recovery. Preserve explicit failure reporting, not a shadow controller or a watchdog that masks executor failures. | [liveness] 1479–1520, 1541–1670; [decisions] 94–114 | Failure; owner controller amendment | Obsolete |
-| O03 | Same-generation owner rerun after the limit | Central allows an owner dispatch to retry a blocked implementation after its attempt limit; a rerun of the same authorized generation cannot replenish its aggregate allowance. | [impl-lifecycle] 237–250 | Astra budget and replacement | Obsolete |
+| O03 | Same-generation owner rerun after the limit | Central permits an owner dispatch to resume blocked work. The cited test does not establish a new aggregate budget. A standalone recovery may proceed only within the original allowance. | [impl-lifecycle] 237–250 | Astra budget and replacement | Obsolete |
 | O04 | Default model, issue label selection or internal escalation | Central uses complexity/defaults, labels, variables and workflow-selected escalation. Executor uses the controller-supplied rung per attempt; absent configuration fails. | [model] 57–125, 145–178; [escalation] 30–end | Input; owner ladder and controller amendments | Obsolete |
 | O05 | Fixed three-round review stop or same-head review re-serve | Those mechanics belong to Central's reviewer chain. Controller owns rung/total caps; executor consumes only its supplied per-attempt bound and dedupes actionable revision identity. | [review-cap] 13–end; [review-event] 320–371 | Astra revision; owner ladder amendment | Obsolete |
 | O06 | Review and revisions on an automation draft | Central routes drafts to review, can redraft for revision and requires a passing review to promote. Standalone promotes once reviewable and revises in ready state. | [draft-ownership] 352–378; [branch] 91–123, 635–789; [publish-safety] 435–482 | Output; Astra ready promotion | Obsolete |
@@ -132,7 +201,7 @@ The latest amendments govern three important differences: the executor runs one 
 
 ## Gaps
 
-**In the spec:** retain the defensive and operational details identified in the `gap:` cells above. In particular, the spec says to validate a diff and fail legibly, but does not define safe candidate-file semantics, exact replay, diagnostics safety or what happens when publication succeeds and the outcome write fails. It also leaves check evidence freshness, infrastructure failure classification, and preserving existing verification coverage implicit. These are proposed acceptance cases, not claims that issue #1 already defines their precise policy.
+**Historical specification gaps:** The `gap:` annotations show where the original draft lacked precision. Issue #1 now supplies the decisions; use the standalone classification above to distinguish tests for those decisions from Central behavior being retired.
 
 **In Central evidence:** the cited tests do not establish the following standalone requirements. Each is a must-pass gap at the named boundary; the links identify the closest evidence, not a matching test.
 
